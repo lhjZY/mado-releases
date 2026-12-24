@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mado 坐下来，开始写。</title>
+    <meta
+      name="description"
+      content="Mado 是一款本地优先的 Markdown 笔记软件。打开书桌上方的两篇文稿，了解功能和版本更新。"
+    />
+    <meta name="theme-color" content="#e6e5e1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='white'/%3E%3Cpath d='M8 52Q42 7 26 43Q48 25 41 44C70 12 40 54 72 43' stroke='%23202020' fill='none' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // A page chosen dark is dark from its first paint.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('mado:theme') ?? 'light'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./art.js"></script>
+    <script defer src="./handwriting.js"></script>
+    <script defer src="./site.js"></script>
+    <script defer src="./ambience.js"></script>
+  </head>
+  <body class="home">
+    <main class="room" aria-label="Mado 书桌">
+      <nav class="line" aria-label="书桌上方的文稿">
+        <svg class="cord" aria-hidden="true" viewBox="0 0 1000 30" preserveAspectRatio="none">
+          <path d="M0 0Q490 60 1000 0" vector-effect="non-scaling-stroke" />
+        </svg>
+        <a class="manuscript left" href="./features.html">
+          <svg aria-hidden="true" viewBox="0 0 180 130">
+            <defs>
+              <pattern
+                id="hatch-left"
+                width="4.6"
+                height="12"
+                patternUnits="userSpaceOnUse"
+                patternTransform="skewX(-34)"
+              >
+                <path d="M1 0v12" stroke-width=".8" />
+              </pattern>
+            </defs>
+            <path d="M8 8H185L183 135H9Z" fill="url(#hatch-left)" stroke="none" />
+            <path class="sheet" stroke-width="1.9" d="M1 1Q94 3 179 0L177 130L0 128Z" />
+            <path class="fine" d="M26 77Q69 76 151 78M26 90h70m9 0 16 .3M26 102h50" />
+            <path class="corner-arrow" stroke-width="1.65" d="M143 111l13 -13m-11 0h11v11" />
+            <g transform="translate(90 2)">
+              <path class="sheet" stroke-width="2.4" d="M-8 -4q-7 -26 7 -26q15 -1 9 26Z" />
+              <path class="black" stroke-width="1.7" d="M-13 -10h26l2 17h-30Z" />
+              <path stroke="var(--sheet)" class="fine" d="M-10 -6h20" />
+            </g>
+          </svg>
+          <span>功能介绍</span>
+        </a>
+        <a class="manuscript right" href="./changelog.html">
+          <svg aria-hidden="true" viewBox="0 0 180 130">
+            <defs>
+              <pattern
+                id="hatch-right"
+                width="4.6"
+                height="12"
+                patternUnits="userSpaceOnUse"
+                patternTransform="skewX(-34)"
+              >
+                <path d="M1 0v12" stroke-width=".8" />
+              </pattern>
+            </defs>
+            <path d="M8 8H185L183 135H9Z" fill="url(#hatch-right)" stroke="none" />
+            <path class="sheet" stroke-width="1.9" d="M0 0Q101 -1 179 1L178 129Q90 127 1 130Z" />
+            <path class="fine" d="M25 77q49 1 103 -1M25 90h90m8 0h24M25 103h61" />
+            <path class="corner-arrow" stroke-width="1.65" d="M143 111l13 -13m-11 0h11v11" />
+            <g transform="translate(90 2)">
+              <path class="sheet" stroke-width="2.4" d="M-8 -4q-7 -26 7 -26q15 -1 9 26Z" />
+              <path class="black" stroke-width="1.7" d="M-13 -10h26l2 17h-30Z" />
+              <path stroke="var(--sheet)" class="fine" d="M-10 -6h20" />
+            </g>
+          </svg>
+          <span>更新日志</span>
+        </a>
+      </nav>
+      <div class="scene">
+        <svg id="study" viewBox="100 280 830 420" aria-hidden="true"></svg>
+        <a
+          class="pull"
+          href="https://github.com/lhjZY/mado-releases/releases/download/v0.2.0-alpha/mado-0.2.0-alpha.dmg"
+          title="下载 Mac 版，适用于 macOS 13 及以上版本"
+          aria-label="下载 Mado，适用于 macOS 13 及以上版本"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span>下载 <strong>Mado</strong></span>
+        </a>
+        <button class="hit lamp" aria-label="关灯" aria-pressed="true"></button>
+      </div>
+      <button class="toggle" data-theme-button aria-label="切换到夜晚">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <symbol id="moon" viewBox="0 0 24 24">
+              <path d="M20.7 15.9A9.8 9.8 0 0 1 9 2.4a9.8 9.8 0 1 0 11.7 13.5Z" />
+            </symbol>
+            <symbol id="sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+            </symbol>
+          </defs>
+          <use href="#moon" />
+        </svg>
+      </button>
+    </main>
+  </body>
+</html>

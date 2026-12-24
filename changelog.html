@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>更新日志 | Mado</title>
+    <meta name="description" content="翻阅 Mado 更新日志，查看最近的改进，下载最新的 macOS 版本。" />
+    <meta name="theme-color" content="#e6e5e1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='white'/%3E%3Cpath d='M8 52Q42 7 26 43Q48 25 41 44C70 12 40 54 72 43' stroke='%23202020' fill='none' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // A page chosen dark is dark from its first paint.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('mado:theme') ?? 'light'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./site.js"></script>
+    <script defer src="./ambience.js"></script>
+  </head>
+  <body class="changes">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M20.7 15.9A9.8 9.8 0 0 1 9 2.4a9.8 9.8 0 1 0 11.7 13.5Z" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+      </defs>
+    </svg>
+    <header class="subhead row">
+      <a class="return" href="./index.html"
+        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg
+        >回到书桌</a
+      >
+      <nav aria-label="其他页面">
+        <a href="./features.html">功能介绍</a>
+        <button class="toggle" data-theme-button aria-label="切换到夜晚">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main class="history">
+      <div class="history-title">
+        <h1>更新日志</h1>
+        <a
+          class="cta"
+          href="https://github.com/lhjZY/mado-releases/releases/download/v0.2.0-alpha/mado-0.2.0-alpha.dmg"
+          title="适用于 macOS 13 及以上版本"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" /></svg>下载 Mac
+          版</a
+        >
+      </div>
+      <article>
+        <h2>0.2.0-alpha</h2>
+        <time datetime="2026-12-24">2026 年 12 月 24 日</time>
+        <ul>
+          <li>可以在设置的「更新」中下载新版本，重新启动后生效。</li>
+          <li>可以先选粗体、斜体、代码或删除线，再开始写。</li>
+          <li>首页的窗户小了一些，窗外的颜色更淡了。</li>
+          <li>书桌上换了一盏新台灯，灯光更柔和。</li>
+        </ul>
+      </article>
+      <article>
+        <h2>0.1.0-alpha</h2>
+        <p>首个可安装的 Mado 版本。</p>
+      </article>
+      <footer class="row">
+        <a href="./index.html">回到书桌</a>
+        <a href="https://github.com/lhjZY/mado-releases/releases" target="_blank" rel="noopener noreferrer"
+          >GitHub 发布记录 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

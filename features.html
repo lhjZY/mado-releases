@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>功能介绍 | Mado</title>
+    <meta name="description" content="试写一段 Markdown，整理笔记，体验 Mado 的专注模式和昼夜变化。" />
+    <meta name="theme-color" content="#e6e5e1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='white'/%3E%3Cpath d='M8 52Q42 7 26 43Q48 25 41 44C70 12 40 54 72 43' stroke='%23202020' fill='none' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // A page chosen dark is dark from its first paint.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('mado:theme') ?? 'light'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./assets/vendor/marked.umd.js"></script>
+    <script defer src="./assets/vendor/purify.min.js"></script>
+    <script defer src="./art.js"></script>
+    <script defer src="./site.js"></script>
+    <script defer src="./ambience.js"></script>
+  </head>
+  <body class="features">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M20.7 15.9A9.8 9.8 0 0 1 9 2.4a9.8 9.8 0 1 0 11.7 13.5Z" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+        <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h4" /></symbol>
+      </defs>
+    </svg>
+    <header class="subhead row">
+      <a class="return" href="./index.html"
+        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg
+        >回到书桌</a
+      >
+      <nav aria-label="其他页面">
+        <a href="./changelog.html">更新日志</a>
+        <button class="toggle" data-theme-button aria-label="切换到夜晚">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="spread write" id="features" aria-labelledby="writing">
+        <div class="copy">
+          <h1 id="writing">坐下来，开始写。</h1>
+          <p>
+            Mado 是一款本地优先的 Markdown 笔记软件。打开就写，自动保存。<br />进入专注模式，眼前只留一页纸。
+          </p>
+        </div>
+        <div class="pad">
+          <div class="reader" id="editor">
+            <div class="tools">
+              <div class="formats">
+                <button data-format="**" aria-label="粗体" title="粗体 (⌘ / Ctrl + B)">
+                  <strong>B</strong>
+                </button>
+                <button data-format="*" aria-label="斜体" title="斜体 (⌘ / Ctrl + I)"><em>I</em></button>
+                <button data-format="`" aria-label="行内代码" title="行内代码">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18" />
+                  </svg>
+                </button>
+                <button id="preview" aria-pressed="false">预览</button>
+              </div>
+              <button id="focus">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+                ><span>专注模式</span>
+              </button>
+            </div>
+            <textarea
+              id="draft"
+              aria-label="试写 Markdown 笔记"
+              placeholder="写下此刻的想法…"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+            ></textarea>
+            <article id="rendered" tabindex="0" hidden aria-label="Markdown 预览"></article>
+            <div class="baseline row meta"><span id="length"></span><span id="saved">试写区</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="spread organize" id="library" aria-labelledby="organizing">
+        <div class="copy">
+          <h2 id="organizing">每个想法，<br />都有它的位置。</h2>
+          <p>随手记下，晚点再分组。<br />记得只言片语，也能搜到那一篇。</p>
+          <div class="finder">
+            <label class="search"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5" />
+                <path d="m16 16 6 6" /></svg
+              ><input
+                type="search"
+                aria-label="搜索示例笔记"
+                placeholder="搜索笔记"
+                id="query"
+                autocomplete="off"
+            /></label>
+            <div class="groups" role="group" aria-label="按分组查看">
+              <button aria-pressed="true" data-group="">全部</button>
+              <button aria-pressed="false" data-group="随笔">随笔</button>
+              <button aria-pressed="false" data-group="旅行">旅行</button>
+              <button aria-pressed="false" data-group="阅读">阅读</button>
+            </div>
+            <div id="entries"></div>
+            <div hidden class="meta" id="no-matches" role="status">
+              没有找到这篇笔记。<button id="clear">查看全部</button>
+            </div>
+          </div>
+        </div>
+        <figure class="bookcase" aria-label="按书脊上的分组找笔记">
+          <svg id="shelf" viewBox="0 0 480 350" aria-hidden="true"></svg>
+          <button class="hit essays" data-shelf="随笔" aria-label="查看随笔"></button>
+          <button class="hit trips" data-shelf="旅行" aria-label="查看旅行笔记"></button>
+          <button class="hit reading" data-shelf="阅读" aria-label="查看读书笔记"></button>
+        </figure>
+      </section>
+      <section class="mood dusk night" aria-labelledby="atmosphere">
+        <div class="spread">
+          <div class="copy">
+            <h2 id="atmosphere">从清晨到深夜。</h2>
+            <p>白天有树影，夜里点盏灯。<br />戴上耳机，听一会儿林间的声音。</p>
+            <div class="controls">
+              <div class="switcher" role="group" aria-label="体验书桌的昼夜变化">
+                <button data-room="dawn" aria-pressed="false">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#sun" /></svg>白天
+                </button>
+                <button data-room="dusk" aria-pressed="true">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon" /></svg>夜晚
+                </button>
+              </div>
+              <div class="audio">
+                <audio id="forest" loop preload="none" src="./assets/forest.mp3"></audio>
+                <button aria-label="播放林间声" id="sound" aria-pressed="false">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6" />
+                  </svg>
+                  <span>林间声</span
+                  ><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4v16l12-8Z" />
+                  </svg>
+                </button>
+                <input type="range" min="0" max="100" value="60" aria-label="林间声音量" id="volume" />
+              </div>
+            </div>
+            <p id="sound-error" hidden role="status">无法播放林间声，请稍后再试。</p>
+          </div>
+          <svg id="evening" viewBox="99 130 825 390" aria-hidden="true"></svg>
+        </div>
+      </section>
+      <section class="spread own" aria-labelledby="local">
+        <div class="copy">
+          <h2 id="local">文字，始终属于你。</h2>
+          <p>笔记和图片都保存在自己的电脑上。<br />不用注册，断网也能读写。</p>
+        </div>
+        <svg id="journal" viewBox="0 0 500 270" aria-hidden="true"></svg>
+      </section>
+      <section id="download" aria-labelledby="ready">
+        <h2 id="ready">你的书桌已经备好了。</h2>
+        <a
+          class="cta"
+          href="https://github.com/lhjZY/mado-releases/releases/download/v0.2.0-alpha/mado-0.2.0-alpha.dmg"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" /></svg>下载 Mac
+          版</a
+        >
+        <p class="meta">v0.2.0-alpha　适用于 macOS 13 及以上版本</p>
+        <p class="meta">支持 Apple 芯片和 Intel 芯片。<br />Windows 版尚未发布。</p>
+      </section>
+    </main>
+    <footer class="subfoot row">
+      <a href="./index.html">回到书桌</a><a href="./changelog.html">更新日志</a>
+    </footer>
+    <dialog id="solo" aria-label="专注模式"></dialog>
+  </body>
+</html>
