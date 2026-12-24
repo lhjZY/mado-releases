@@ -222,6 +222,11 @@ nav .toggle:before {
 .cta:active {
   transform: none;
 }
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+}
 /* By day the shadow of leaves, a film, falls on the page. */
 .leaves {
   position: fixed;
@@ -780,7 +785,8 @@ body:has(dialog[open]) {
   border-block: 0.5px solid var(--line);
   padding-block: clamp(84px, 9vw, 150px);
 }
-#download .cta {
+#download .downloads {
+  justify-content: center;
   margin: 1.85em 0 1.1em;
 }
 #download .meta {
@@ -989,7 +995,7 @@ body:has(dialog[open]) {
 .history-title {
   display: flex;
   align-items: center;
-  gap: 0.65em;
+  gap: 0.9em 0.65em;
 }
 .return .icon {
   transition: transform var(--speed);
@@ -1013,6 +1019,7 @@ body:has(dialog[open]) {
 }
 .history-title {
   justify-content: space-between;
+  flex-wrap: wrap;
   padding-bottom: clamp(30px, 4vw, 48px);
 }
 .history .cta {

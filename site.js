@@ -40,6 +40,13 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) setTheme(storage.get('theme', html.dataset.theme) === 'dark')
   })
+  // The drawer holds the installer for the visitor's own system.
+  const pull = $('.pull')
+  if (pull && /Windows/.test(navigator.userAgent)) {
+    pull.href = pull.dataset.windows
+    pull.title = '下载 Windows 版，适用于 Windows 10 及以上版本'
+    pull.setAttribute('aria-label', '下载 Mado，适用于 Windows 10 及以上版本')
+  }
   if (scene) {
     $('.lamp').onclick = (e) => {
       const off = scene.classList.toggle('off')
