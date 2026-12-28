@@ -273,6 +273,32 @@
         all('[data-room]').forEach((item) => item.setAttribute('aria-pressed', String(item === b)))
       }),
   )
+  // The film shows the browser's own controls once it has been started.
+  const demo = $('#demo')
+  const play = $('#play')
+  play.onclick = async () => {
+    $('#demo-error').hidden = true
+    play.hidden = true
+    demo.controls = true
+    demo.focus({ preventScroll: true })
+    try {
+      await demo.play()
+    } catch (error) {
+      if (error.name === 'AbortError') return
+      demo.controls = false
+      play.hidden = false
+      $('#demo-error').hidden = false
+    }
+  }
+  demo.onplay = () => $('#forest').pause()
+  demo.onended = () => {
+    // Back to its poster, to be started anew.
+    if (document.fullscreenElement === demo) document.exitFullscreen()
+    demo.controls = false
+    demo.load()
+    play.hidden = false
+  }
+
   const audio = $('#forest')
   const sound = $('#sound')
   const volume = $('#volume')
@@ -292,6 +318,7 @@
       adjustVolume()
     }
     try {
+      demo.pause()
       await audio.play()
     } catch (error) {
       if (error.name !== 'AbortError') $('#sound-error').hidden = false

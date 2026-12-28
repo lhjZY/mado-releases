@@ -36,6 +36,17 @@
     --book3, --book4;
   --width: min(89.5%, 1500px);
 }
+.pad,
+.screen {
+  /* Of the ink of the wall it is on. */
+  --hatch: repeating-linear-gradient(
+    -54deg,
+    var(--ink),
+    var(--ink) 0.75px,
+    transparent 1px,
+    transparent 5px
+  );
+}
 :root[data-theme='dark'],
 .dusk {
   color-scheme: dark;
@@ -396,6 +407,50 @@ nav .toggle:before {
   transition-property: var(--palette);
 }
 
+/* The film of Mado. It lies above the shadow of the leaves, which would tint it. */
+.film {
+  /* Whole in the window, with the page's head above it. */
+  width: min(81%, 1360px, (100svh - 180px) * 1.6);
+  margin: auto;
+  padding-block: clamp(16px, 2.4vw, 40px) clamp(72px, 8vw, 130px);
+  text-align: center;
+}
+.screen {
+  position: relative;
+  z-index: 1000;
+  isolation: isolate;
+}
+.screen:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hatch);
+  border-radius: 10px;
+  transform: translate(7px, 7px);
+}
+#demo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: var(--sheet);
+  border: 0.5px solid var(--ink);
+  border-radius: 10px;
+}
+#play {
+  /* On the bare wall between the papers and the lamp of the poster, which is
+     light by night too: so is the button of the day (dawn). */
+  position: absolute;
+  inset: 46.5% auto auto 50%;
+  translate: -50% -50%;
+}
+#play[hidden] {
+  display: none;
+}
+#demo-error {
+  margin-top: 1.6em;
+}
+
 /* Shared rhythm of the four spreads. */
 .spread {
   display: grid;
@@ -424,13 +479,7 @@ nav .toggle:before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: repeating-linear-gradient(
-    -54deg,
-    var(--ink),
-    var(--ink) 0.75px,
-    transparent 1px,
-    transparent 5px
-  );
+  background: var(--hatch);
   border-radius: 10px;
   transform: translate(7px, 7px);
 }
@@ -797,6 +846,9 @@ body:has(dialog[open]) {
   #download {
     width: var(--width);
   }
+  .film {
+    width: min(var(--width), (100svh - 180px) * 1.6);
+  }
   .spread {
     gap: 5%;
   }
@@ -881,10 +933,19 @@ body:has(dialog[open]) {
   .copy > p {
     margin-top: 1em;
   }
-  .pad {
+  .film {
+    width: var(--width);
+    padding-bottom: 64px;
+  }
+  .pad,
+  .screen {
     margin-right: 6px;
   }
-  .pad:after {
+  #play {
+    font-size: var(--small);
+  }
+  .pad:after,
+  .screen:after {
     transform: translate(5px, 5px);
   }
   .reader {

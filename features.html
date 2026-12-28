@@ -47,6 +47,15 @@
       </nav>
     </header>
     <main>
+      <section class="film" aria-label="Mado 演示视频">
+        <div class="screen">
+          <video id="demo" preload="none" playsinline poster="./assets/demo.jpg" src="./assets/demo.mp4"></video>
+          <button class="cta dawn" id="play" aria-label="播放演示视频，2 分 33 秒">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8Z" /></svg>观看演示
+          </button>
+        </div>
+        <p id="demo-error" hidden role="status">无法播放视频，请稍后再试。</p>
+      </section>
       <section class="spread write" id="features" aria-labelledby="writing">
         <div class="copy">
           <h1 id="writing">坐下来，开始写。</h1>
