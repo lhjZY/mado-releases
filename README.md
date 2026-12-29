@@ -15,7 +15,7 @@ Mado 的官网、安装包和更新文件。[打开官网](https://lhjzy.github.
 ## 维护
 
 - 浏览器标签页的图标是 `assets/icon.png`，由 Mado 的应用图标去掉四周留白缩成 128 px。
-- 发版时同步更新三个页面里的下载地址、功能页中的版本和系统要求、更新日志页中的版本记录。首页抽屉的 Windows 地址在 `data-windows` 里。当前安装包为 macOS 版和 Windows 版（x64）v0.8.0-alpha。
+- 发版时同步更新三个页面里的下载地址、功能页中的版本和系统要求、更新日志页中的版本记录。首页抽屉的 Windows 地址在 `data-windows` 里。当前安装包为 macOS 版和 Windows 版（x64）v0.9.0-alpha。
 - `styles.css` 顶部是颜色和字号，除纸色外都取自 Radix Colors。首页的绳子与文稿在 `index.html` 中，书桌由 `art.js` 绘制。调整物件位置时同步检查 `.hit` 和 `.pull` 的点击区域。
 - 首页加载后，桌上的笔会写下 Mado 并划出下划线。开启系统的「减少动态效果」时直接显示签名。笔尖和墨迹共用 SVG 坐标，笔画路径和时长在 `handwriting.js` 的 `word` 和 `flourish` 中调整。
 - 光影由 `ambience.js` 生成，照作者自己的 theme-switch.pages.dev 的 Sunny 和 Moonlight。白天是 `assets/leaves.mp4` 的树影，正片叠底盖在整页上。夜晚的月亮和星星铺在墙上，在文稿、书桌和文字后面。功能页的昼夜体验有自己的一面墙，随那里的按钮切换。
